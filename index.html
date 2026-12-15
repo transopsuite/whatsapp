@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#4a3aa7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>PrankChat</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;font-family:system-ui,Roboto,Arial,sans-serif;background:#f1eefb;color:#1d1b2e;overflow:hidden}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#f1eefb}
+.screen.on{display:flex}
+header{background:#4a3aa7;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;min-height:58px}
+header h1{font-size:21px;margin:0;font-weight:600;flex:1}
+header .back{font-size:24px;padding:4px 8px;cursor:pointer}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:18px;flex:none}
+header .avatar{width:38px;height:38px;font-size:16px}
+.sub{font-size:12px;opacity:.85}
+.list{flex:1;overflow-y:auto}
+.row{display:flex;gap:12px;padding:12px 16px;align-items:center;border-bottom:1px solid #e3def5;background:#fff}
+.row:active{background:#ece8fa}
+.row .mid{flex:1;min-width:0}
+.row .name{font-weight:600;font-size:16px}
+.row .last{font-size:14px;color:#6b6785;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .time{font-size:12px;color:#6b6785;align-self:flex-start;margin-top:4px}
+.badge{background:#ff7a59;color:#fff;border-radius:10px;font-size:12px;min-width:20px;text-align:center;padding:2px 6px;margin-top:4px}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.b{max-width:78%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.08);word-wrap:break-word;user-select:text}
+.b .t{display:block;text-align:right;font-size:11px;color:#6b6785;margin-top:2px}
+.b.them{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.b.me{background:#d9d0ff;align-self:flex-end;border-top-right-radius:4px}
+.typing{font-size:13px;color:#e6e0ff}
+.bar{display:flex;gap:8px;padding:8px;background:#e6e1f7}
+.bar input{flex:1;border:0;border-radius:22px;padding:12px 16px;font-size:16px;user-select:text}
+.bar button{border:0;background:#4a3aa7;color:#fff;border-radius:50%;width:46px;height:46px;font-size:20px}
+.fab{position:absolute;right:18px;bottom:18px;background:#ff7a59;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.form{padding:14px;overflow-y:auto;flex:1}
+.form h3{margin:18px 0 6px;color:#4a3aa7}
+.form label{font-size:13px;color:#6b6785;display:block;margin:8px 0 3px}
+.form input,.form select,.form textarea{width:100%;padding:10px;border:1px solid #cfc8ee;border-radius:8px;font-size:15px;background:#fff;user-select:text}
+.form button{margin-top:10px;padding:11px 16px;border:0;border-radius:8px;background:#4a3aa7;color:#fff;font-size:15px}
+.form button.red{background:#c0392b}.form button.gray{background:#7d779a}
+.card{background:#fff;border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+.card small{color:#6b6785}
+.rowbtn{display:flex;gap:8px}.rowbtn>*{flex:1}
+#gotcha{position:absolute;inset:0;background:#4a3aa7;color:#fff;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+#gotcha.on{display:flex}#gotcha h1{font-size:44px;margin:0 0 10px}#gotcha p{font-size:18px}
+#gotcha button{margin-top:24px;padding:12px 22px;border:0;border-radius:24px;font-size:16px;background:#ff7a59;color:#fff}
+.empty{padding:40px 20px;text-align:center;color:#6b6785}
+</style>
+</head>
+<body>
+
+<div class="screen on" id="sList">
+  <header><h1 id="title">PrankChat</h1><span class="sub">💬</span></header>
+  <div class="list" id="chatList"></div>
+</div>
+
+<div class="screen" id="sChat">
+  <header>
+    <span class="back" id="back">←</span>
+    <div class="avatar" id="cAv"></div>
+    <div><div id="cName" style="font-weight:600"></div><div class="sub typing" id="cSub"></div></div>
+  </header>
+  <div class="msgs" id="msgs"></div>
+  <div class="bar"><input id="inp" placeholder="Type a message" autocomplete="off"><button id="send">➤</button></div>
+</div>
+
+<div class="screen" id="sEdit">
+  <header><span class="back" id="eBack">←</span><h1>Secret editor</h1></header>
+  <div class="form" id="eForm"></div>
+</div>
+
+<div id="gotcha"><h1>Gotcha! 😄</h1><p>None of these chats were real.<br>This was a prank made with PrankChat.</p><button id="gClose">OK, you got me</button></div>
+
+<script>
+(function(){
+var KEY='prankchat.v1';
+var COLORS=['#e4572e','#17bebb','#ffc914','#76b041','#7b5ea7','#f06c9b','#2e86ab','#ff7a59'];
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!S||!S.contacts){S={contacts:[],opened:{}};
+    S.contacts=[
+      {id:1,name:'Your Future Self',color:COLORS[4],msgs:[{f:'them',t:'Do not eat the leftover pizza.',h:'09:12'},{f:'them',t:'Trust me. Long story.',h:'09:12'}],live:[{t:'Also, call mom 🙂',d:6}]},
+      {id:2,name:'Pizza Delivery Pigeon',color:COLORS[1],msgs:[{f:'them',t:'Coo coo. Your order is on its wing.',h:'18:40'}],live:[]}
+    ];save();}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function show(id){['sList','sChat','sEdit'].forEach(function(x){$(x).classList.toggle('on',x===id)})}
+function initials(n){return n.split(/\s+/).slice(0,2).map(function(w){return w[0]||''}).join('').toUpperCase()}
+function nowHM(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function find(id){return S.contacts.filter(function(c){return c.id===id})[0]}
+
+var cur=null,timers=[];
+
+function renderList(){
+  var el=$('chatList');
+  if(!S.contacts.length){el.innerHTML='<div class="empty">No chats yet.<br>Long-press the title for 2 seconds to open the secret editor.</div>';return}
+  el.innerHTML=S.contacts.map(function(c){
+    var last=c.msgs[c.msgs.length-1]||{t:'',h:''};
+    var pend=(c.live&&c.live.length&&!S.opened[c.id])?'':'';
+    return '<div class="row" data-id="'+c.id+'"><div class="avatar" style="background:'+c.color+'">'+esc(initials(c.name))+'</div>'+
+      '<div class="mid"><div class="name">'+esc(c.name)+'</div><div class="last">'+esc(last.t)+'</div></div>'+
+      '<div class="time">'+esc(last.h)+'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('.row'),function(r){r.onclick=function(){openChat(+r.getAttribute('data-id'))}});
+}
+
+function bubble(m){return '<div class="b '+m.f+'">'+esc(m.t)+'<span class="t">'+esc(m.h)+'</span></div>'}
+function drawMsgs(){var c=find(cur);$('msgs').innerHTML=c.msgs.map(bubble).join('');$('msgs').scrollTop=1e9}
+
+function openChat(id){
+  cur=id;var c=find(id);
+  $('cAv').style.background=c.color;$('cAv').textContent=initials(c.name);
+  $('cName').textContent=c.name;$('cSub').textContent='';
+  drawMsgs();show('sChat');
+  clearTimers();
+  (c.live||[]).forEach(function(l,i){
+    if(l.done)return;
+    timers.push(setTimeout(function(){
+      $('cSub').textContent='typing…';
+      timers.push(setTimeout(function(){
+        $('cSub').textContent='';
+        c.msgs.push({f:'them',t:l.t,h:nowHM()});l.done=true;save();
+        if(cur===id)drawMsgs();
+        if(navigator.vibrate)navigator.vibrate(60);
+      },2200));
+    },Math.max(1,l.d)*1000));
+  });
+}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+$('back').onclick=function(){clearTimers();cur=null;renderList();show('sList')};
+function sendMine(){var v=$('inp').value.trim();if(!v)return;var c=find(cur);c.msgs.push({f:'me',t:v,h:nowHM()});save();$('inp').value='';drawMsgs()}
+$('send').onclick=sendMine;
+$('inp').onkeydown=function(e){if(e.key==='Enter')sendMine()};
+
+/* hidden editor: long-press title 2s */
+var lp;
+function startLP(){lp=setTimeout(function(){renderEditor();show('sEdit')},2000)}
+function endLP(){clearTimeout(lp)}
+var T=$('title');
+['touchstart','mousedown'].forEach(function(e){T.addEventListener(e,startLP)});
+['touchend','touchcancel','mouseup','mouseleave','touchmove'].forEach(function(e){T.addEventListener(e,endLP)});
+T.addEventListener('contextmenu',function(e){e.preventDefault()});
+$('eBack').onclick=function(){renderList();show('sList')};
+
+function renderEditor(){
+  var opts=S.contacts.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+'</option>'}).join('');
+  var h='';
+  h+='<h3>1. Add a character</h3><label>Name</label><input id="nName" placeholder="e.g. Alien Customer Support">'+
+     '<button id="addC">Add character</button>';
+  h+='<h3>2. Add a message to a chat</h3><label>Character</label><select id="mC">'+opts+'</select>'+
+     '<label>From</label><select id="mF"><option value="them">Them</option><option value="me">Me</option></select>'+
+     '<label>Message</label><textarea id="mT" rows="2"></textarea>'+
+     '<label>Time shown (e.g. 21:05)</label><input id="mH" value="'+nowHM()+'">'+
+     '<button id="addM">Add message</button>';
+  h+='<h3>3. Live message (arrives while friend watches)</h3><label>Character</label><select id="lC">'+opts+'</select>'+
+     '<label>Message</label><textarea id="lT" rows="2"></textarea>'+
+     '<label>Delay after chat is opened (seconds)</label><input id="lD" type="number" value="8">'+
+     '<button id="addL">Queue live message</button>';
+  h+='<h3>Existing chats</h3>'+S.contacts.map(function(c){
+    return '<div class="card"><b>'+esc(c.name)+'</b> <small>'+c.msgs.length+' msgs, '+(c.live||[]).filter(function(l){return !l.done}).length+' queued</small>'+
+      '<div class="rowbtn"><button class="gray" data-r="'+c.id+'">Re-arm live</button><button class="gray" data-clr="'+c.id+'">Clear msgs</button><button class="red" data-del="'+c.id+'">Delete</button></div></div>';
+  }).join('');
+  h+='<h3>Tools</h3><div class="rowbtn"><button id="gt">Show "Gotcha!"</button><button class="red" id="rst">Reset all</button></div><div style="height:30px"></div>';
+  $('eForm').innerHTML=h;
+  var q=function(s){return $('eForm').querySelectorAll(s)};
+  $('addC').onclick=function(){var n=$('nName').value.trim();if(!n)return;S.contacts.push({id:Date.now(),name:n,color:COLORS[S.contacts.length%COLORS.length],msgs:[],live:[]});save();renderEditor()};
+  $('addM').onclick=function(){var c=find(+$('mC').value),t=$('mT').value.trim();if(!c||!t)return;c.msgs.push({f:$('mF').value,t:t,h:$('mH').value||nowHM()});save();$('mT').value='';renderEditor()};
+  $('addL').onclick=function(){var c=find(+$('lC').value),t=$('lT').value.trim();if(!c||!t)return;(c.live=c.live||[]).push({t:t,d:+$('lD').value||5});save();renderEditor()};
+  Array.prototype.forEach.call(q('[data-r]'),function(b){b.onclick=function(){var c=find(+b.getAttribute('data-r'));(c.live||[]).forEach(function(l){l.done=false});save();renderEditor()}});
+  Array.prototype.forEach.call(q('[data-clr]'),function(b){b.onclick=function(){var c=find(+b.getAttribute('data-clr'));c.msgs=[];save();renderEditor()}});
+  Array.prototype.forEach.call(q('[data-del]'),function(b){b.onclick=function(){var id=+b.getAttribute('data-del');S.contacts=S.contacts.filter(function(c){return c.id!==id});save();renderEditor()}});
+  $('gt').onclick=function(){renderList();show('sList');$('gotcha').classList.add('on')};
+  $('rst').onclick=function(){if(confirm('Delete everything and restore the demo chats?')){localStorage.removeItem(KEY);load();renderEditor()}};
+}
+$('gClose').onclick=function(){$('gotcha').classList.remove('on')};
+
+load();renderList();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+</body>
+</html>
