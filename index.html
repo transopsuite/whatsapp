@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1daa61">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<title>PrankChat</title>
+<title>WhatsApp</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;font-family:system-ui,Roboto,Arial,sans-serif;background:#fff;color:#111b21;overflow:hidden}
@@ -196,7 +196,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
 <!-- Chats tab -->
 <div class="screen tabbed on" id="sList">
   <header>
-    <h1 id="title">PrankChat</h1>
+    <h1 id="title">WhatsApp</h1>
     <button class="hbtn" aria-label="Camera" data-ic="camera"></button>
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
@@ -257,7 +257,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
   <div class="list">
-    <div class="row"><div class="tile" data-ic="link"></div><div class="mid"><div class="name">Create call link</div><div class="last">Share a link for your PrankChat call</div></div></div>
+    <div class="row"><div class="tile" data-ic="link"></div><div class="mid"><div class="name">Create call link</div><div class="last">Share a link for your WhatsApp call</div></div></div>
     <div class="sec">Recent</div>
     <div id="callList"></div>
   </div>
@@ -339,7 +339,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
     <div class="row"><div class="tile" data-ic="group"></div><div class="mid"><div class="name">New group</div></div></div>
     <div class="row"><div class="tile" data-ic="addperson"></div><div class="mid"><div class="name">New contact</div></div></div>
     <div class="row"><div class="tile" data-ic="group"></div><div class="mid"><div class="name">New community</div></div></div>
-    <div class="sec">Contacts on PrankChat</div>
+    <div class="sec">Contacts on WhatsApp</div>
     <div id="newList"></div>
   </div>
 </div>
@@ -352,7 +352,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
     <button class="hbtn" aria-label="Search" data-ic="search"></button>
   </header>
   <div class="list">
-    <div class="profile"><div class="avatar" style="background:#7b5ea7">ME</div><div><b>Me</b><small>Hey there! I'm using PrankChat.</small></div></div>
+    <div class="profile"><div class="avatar" style="background:#7b5ea7">ME</div><div><b>Me</b><small>Hey there! I'm using WhatsApp.</small></div></div>
     <div class="srow"><span data-ic="key"></span><div><b>Account</b><small>Security notifications, change number</small></div></div>
     <div class="srow"><span data-ic="shield"></span><div><b>Privacy</b><small>Blocked contacts, disappearing messages</small></div></div>
     <div class="srow"><span data-ic="chat"></span><div><b>Chats</b><small>Theme, wallpapers, chat history</small></div></div>
@@ -510,7 +510,7 @@ $('fab').onclick=function(){renderNew();show('sNew')};
 function renderNew(){
   $('nCount').textContent=S.contacts.length+' contact'+(S.contacts.length===1?'':'s');
   $('newList').innerHTML=S.contacts.map(function(c){
-    return '<div class="row" data-id="'+c.id+'">'+avatar(c)+'<div class="mid"><div class="name">'+esc(c.name)+'</div><div class="last">'+esc(c.about||'Hey there! I’m using PrankChat.')+'</div></div></div>';
+    return '<div class="row" data-id="'+c.id+'">'+avatar(c)+'<div class="mid"><div class="name">'+esc(c.name)+'</div><div class="last">'+esc(c.about||'Hey there! I’m using WhatsApp.')+'</div></div></div>';
   }).join('')||'<div class="empty">No contacts yet.</div>';
   all('.row',$('newList')).forEach(function(r){r.onclick=function(){openChat(+r.getAttribute('data-id'))}});
 }
@@ -570,7 +570,7 @@ $('cTap').onclick=function(){
   var c=find(cur);if(!c)return;
   $('pAv').style.background=c.color;$('pAv').textContent=initials(c.name);
   $('pName').textContent=c.name;$('pSt').textContent=c.status||'online';
-  $('pAbout').textContent=c.about||'Hey there! I’m using PrankChat.';
+  $('pAbout').textContent=c.about||'Hey there! I’m using WhatsApp.';
   $('pBlock').textContent='Block '+c.name;$('pReport').textContent='Report '+c.name;
   closePanels();show('sProfile');
 };
