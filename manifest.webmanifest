@@ -1,6 +1,6 @@
 {
-  "name": "WhatsApp",
-  "short_name": "WhatsApp",
+  "name": "PrankChat",
+  "short_name": "PrankChat",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
