@@ -37,6 +37,19 @@ header .avatar{width:40px;height:40px;font-size:15px}
 /* contact profile */
 .pf{display:flex;flex-direction:column;align-items:center;padding:24px 16px 18px;background:#fff}
 .pf .avatar{width:120px;height:120px;font-size:44px}
+.avatar.ph{color:transparent}
+#pTel{color:#111b21;font-size:16px;margin-top:2px}
+.cform{background:#fff}
+.fphoto{display:flex;flex-direction:column;align-items:center;padding:26px 0 12px;gap:8px}
+.avatar.big{width:112px;height:112px;font-size:40px;border:0;cursor:pointer;color:#fff}
+.avatar.big .icn{width:40px;height:40px}
+.fph-acts{display:flex;gap:6px}
+.link{border:0;background:none;color:#1daa61;font-weight:600;font-size:15px;padding:4px 8px}
+.link.red{color:#d64541}
+.fl{display:flex;align-items:center;gap:18px;padding:4px 20px}
+.fl .icn{color:#54656f}
+.fl input{flex:1;border:0;border-bottom:2px solid #e9edef;padding:13px 2px;font-size:16px;outline:none;user-select:text;min-width:0;background:transparent}
+.fl input:focus{border-bottom-color:#1daa61}
 .pf h2{margin:14px 0 4px;font-size:24px;font-weight:600}
 .pf .st{color:#667781;font-size:15px}
 .pfbtns{display:flex;gap:10px;margin-top:18px;width:100%;max-width:360px}
@@ -320,10 +333,11 @@ header .avatar{width:40px;height:40px;font-size:15px}
   <header class="sm">
     <button class="hbtn" id="pBack" aria-label="Back" data-ic="back"></button>
     <h1></h1>
+    <button class="hbtn" id="pEdit" aria-label="Edit contact" data-ic="edit"></button>
     <button class="hbtn" aria-label="Menu" data-ic="dots"></button>
   </header>
   <div class="list" style="background:#f0f2f5">
-    <div class="pf"><div class="avatar" id="pAv"></div><h2 id="pName"></h2><div class="st" id="pSt"></div>
+    <div class="pf"><div class="avatar" id="pAv"></div><h2 id="pName"></h2><div id="pTel"></div><div class="st" id="pSt"></div>
       <div class="pfbtns"><button><b data-ic="phone"></b><span>Audio</span></button><button><b data-ic="video"></b><span>Video</span></button><button><b data-ic="search"></b><span>Search</span></button></div>
     </div>
     <div class="gap"></div>
@@ -365,13 +379,31 @@ header .avatar{width:40px;height:40px;font-size:15px}
     <button class="hbtn" aria-label="Search" data-ic="search"></button>
   </header>
   <div class="list">
-    <div class="profile"><div class="avatar" style="background:#7b5ea7">ME</div><div><b>Me</b><small>Hey there! I'm using PrankChat.</small></div></div>
+    <div class="profile" id="meRow"><div class="avatar" id="meAv"></div><div style="flex:1;min-width:0"><b id="meName"></b><small id="meAbout"></small></div><span data-ic="edit" style="color:#1daa61"></span></div>
     <div class="srow"><span data-ic="key"></span><div><b>Account</b><small>Security notifications, change number</small></div></div>
     <div class="srow"><span data-ic="shield"></span><div><b>Privacy</b><small>Blocked contacts, disappearing messages</small></div></div>
     <div class="srow"><span data-ic="chat"></span><div><b>Chats</b><small>Theme, wallpapers, chat history</small></div></div>
     <div class="srow"><span data-ic="bell"></span><div><b>Notifications</b><small>Message, group and call tones</small></div></div>
     <div class="srow"><span data-ic="storage"></span><div><b>Storage and data</b><small>Network usage, auto-download</small></div></div>
     <div class="srow"><span data-ic="help"></span><div><b>Help</b><small>Help centre, contact us, privacy policy</small></div></div>
+  </div>
+</div>
+
+<!-- New / edit contact -->
+<div class="screen" id="sContact">
+  <header class="sm">
+    <button class="hbtn" id="fBack" aria-label="Back" data-ic="back"></button>
+    <h1 id="fTitle" style="padding-left:8px">New contact</h1>
+  </header>
+  <div class="list cform">
+    <div class="fphoto">
+      <button class="avatar big" id="fPhoto" aria-label="Choose profile photo"></button>
+      <div class="fph-acts"><button class="link" id="fPick">Add photo</button><button class="link red" id="fRemove">Remove</button></div>
+    </div>
+    <label class="fl"><span data-ic="contact"></span><input id="fName" placeholder="Name" autocomplete="off"></label>
+    <label class="fl"><span data-ic="phone"></span><input id="fTel" type="tel" placeholder="Mobile number, e.g. +1 555 010 2030" autocomplete="off"></label>
+    <label class="fl"><span data-ic="chat"></span><input id="fAbout" placeholder="About (optional)" autocomplete="off"></label>
+    <div style="padding:18px 20px"><button class="cbtn" id="fSave" style="width:100%;margin:0">Save</button></div>
   </div>
 </div>
 
@@ -436,7 +468,8 @@ var P={
   help:'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01',
   inArr:'M17 7L7 17M7 9v8h8',
   outArr:'M7 17L17 7M9 7h8v8',
-  plus:'M12 5v14M5 12h14'
+  plus:'M12 5v14M5 12h14',
+  edit:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4'
 };
 /* ===== Replaceable icons =====
    These icons are image files in the "icons" folder. To change one, replace its
@@ -455,7 +488,7 @@ function $(id){return document.getElementById(id)}
 function all(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s))}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
 function escA(s){return esc(s).replace(/"/g,'&quot;')}
-function initials(n){return n.split(/\s+/).slice(0,2).map(function(w){return w[0]||''}).join('').toUpperCase()}
+function initials(n){return n.split(/\s+/).filter(function(w){return /^\p{L}/u.test(w)}).slice(0,2).map(function(w){return Array.from(w)[0]}).join('').toUpperCase()}
 function nowHM(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 var toastT;
@@ -483,10 +516,20 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 function stampOf(m){return Math.min(labelTime(m)||1,Date.now())}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Phone storage for this app is full');return false}}
 function find(id){return S.contacts.filter(function(c){return c.id===id})[0]}
-function avatar(c,extra){return '<div class="avatar" style="background:'+c.color+(extra||'')+'">'+esc(initials(c.name))+'</div>'}
+var PHOTO_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+function hasPhoto(c){return !!(c&&c.photo&&PHOTO_RE.test(c.photo))}
+function avatar(c,extra){
+  if(hasPhoto(c))return '<div class="avatar ph" style="background:url('+c.photo+') center/cover'+(extra||'')+'"></div>';
+  var ini=initials(c.name);
+  return '<div class="avatar" style="background:'+c.color+(extra||'')+'">'+(ini?esc(ini):ic('contact'))+'</div>';
+}
+function paintAvatar(el,c){
+  if(hasPhoto(c)){el.style.background='url('+c.photo+') center/cover';el.textContent=''}
+  else{var ini=initials(c.name);el.style.background=c.color;if(ini)el.textContent=ini;else el.innerHTML=ic('contact')}
+}
 
 /* ---------- navigation ---------- */
-var SCREENS=['sList','sUpdates','sComm','sCalls','sChat','sProfile','sNew','sSettings','sEdit'];
+var SCREENS=['sList','sUpdates','sComm','sCalls','sChat','sProfile','sContact','sNew','sSettings','sEdit'];
 var TABS=['sList','sUpdates','sComm','sCalls'];
 var lastTab='sList';
 function show(id){
@@ -513,7 +556,15 @@ all('.tab').forEach(function(t){t.onclick=function(){openTab(t.getAttribute('dat
 all('[data-goback]').forEach(function(b){b.onclick=function(){pendingImg=null;openTab(lastTab)}});
 all('[data-menu]').forEach(function(b){b.onclick=function(e){e.stopPropagation();$('dd').classList.toggle('on')}});
 document.addEventListener('click',function(){$('dd').classList.remove('on')});
-$('ddSettings').onclick=function(){show('sSettings')};
+$('ddSettings').onclick=function(){renderMe();show('sSettings')};
+
+/* ---------- your own profile ---------- */
+function me(){var m=S.me||{};return {name:m.name||'Me',about:m.about,tel:m.tel,photo:m.photo,color:'#7b5ea7'}}
+function renderMe(){
+  var m=me();paintAvatar($('meAv'),m);
+  $('meName').textContent=m.name;$('meAbout').textContent=m.about||'Hey there! I’m using PrankChat.';
+}
+$('meRow').onclick=function(){openForm(null,'sSettings',true)};
 $('ddRead').onclick=function(){
   S.contacts.forEach(function(c){c.unread=0});save();updateBadges();renderList();toast('All chats marked as read');
 };
@@ -524,23 +575,71 @@ function startChat(id){
   var img=pendingImg;pendingImg=null;openChat(id);
   if(img)pushMine({f:'me',img:img,h:nowHM(),d:'Today'});
 }
-function addContact(name){
-  name=name.trim();if(!name)return null;
-  var have=S.contacts.filter(function(c){return c.name.toLowerCase()===name.toLowerCase()})[0];
-  if(have)return have;
+function addContact(name,extra,dedupe){
+  name=(name||'').trim();if(!name)return null;
+  if(dedupe){
+    var have=S.contacts.filter(function(c){return c.name.toLowerCase()===name.toLowerCase()})[0];
+    if(have)return have;
+  }
   var c={id:Date.now()+Math.floor(Math.random()*1000),name:name,color:COLORS[S.contacts.length%COLORS.length],status:'online',msgs:[],live:[],created:Date.now()};
+  extra=extra||{};if(extra.tel)c.tel=extra.tel;if(extra.about)c.about=extra.about;if(extra.photo)c.photo=extra.photo;
   S.contacts.push(c);S.updSeen=false;save();return c;
 }
-$('nNew').onclick=function(){
-  var n=prompt('Contact name');if(!n)return;
-  var c=addContact(n);if(c)startChat(c.id);
+$('nNew').onclick=function(){openForm(null,'sNew')};
+
+/* new / edit contact form */
+var fEditId=null,fPhotoData=null,fFrom='sNew';
+function paintForm(){
+  var el=$('fPhoto');
+  if(fPhotoData){el.style.background='url('+fPhotoData+') center/cover';el.innerHTML=''}
+  else{el.style.background='#c9d1d6';el.innerHTML=ic('camera')}
+  $('fPick').textContent=fPhotoData?'Change photo':'Add photo';
+  $('fRemove').style.display=fPhotoData?'':'none';
+}
+var fMe=false;
+function openForm(c,from,isMe){
+  fFrom=from;fMe=!!isMe;if(fMe)c=me();
+  fEditId=(c&&!fMe)?c.id:null;fPhotoData=hasPhoto(c)?c.photo:null;
+  $('fTitle').textContent=fMe?'Your profile':(c?'Edit contact':'New contact');
+  $('fName').placeholder=fMe?'Your name':'Name';
+  $('fName').value=c?(fMe&&!(S.me&&S.me.name)?'':c.name):'';$('fTel').value=(c&&c.tel)||'';$('fAbout').value=(c&&c.about)||'';
+  paintForm();show('sContact');
+}
+$('fPhoto').onclick=$('fPick').onclick=function(){pickPhoto(false,'avatar')};
+$('fRemove').onclick=function(){fPhotoData=null;paintForm()};
+$('fBack').onclick=function(){show(fFrom)};
+$('fSave').onclick=function(){
+  var name=$('fName').value.trim(),tel=$('fTel').value.trim(),about=$('fAbout').value.trim();
+  if(!name&&!tel&&!fMe){toast('Add a name or a number');return}
+  if(tel&&!/^\+?[\d\s().-]{3,20}$/.test(tel)){toast('Use only digits, spaces and +');return}
+  if(fMe){
+    S.me={name:name||undefined,tel:tel||undefined,about:about||undefined,photo:fPhotoData||undefined};
+    save();renderMe();show(fFrom);toast('Profile saved');return;
+  }
+  if(!name)name=tel;
+  if(fEditId){
+    var c=find(fEditId);if(!c)return;
+    c.name=name;c.tel=tel||undefined;c.about=about||undefined;c.photo=fPhotoData||undefined;save();
+    if(cur===c.id){paintAvatar($('cAv'),c);$('cName').textContent=c.name}
+    fillProfile(c);show(fFrom);toast('Contact saved');
+  }else{
+    var n=addContact(name,{tel:tel,about:about,photo:fPhotoData});if(n)startChat(n.id);
+  }
 };
 $('nPhone').onclick=function(){
   if(!('contacts' in navigator&&'select' in navigator.contacts)){
     toast('This phone can’t share contacts here. Use New contact.');return;
   }
-  navigator.contacts.select(['name'],{multiple:true}).then(function(list){
-    var added=(list||[]).map(function(x){return addContact((x.name&&x.name[0])||'')}).filter(Boolean);
+  var want=['name','tel','icon'];
+  (navigator.contacts.getProperties?navigator.contacts.getProperties():Promise.resolve(['name']))
+  .then(function(props){return navigator.contacts.select(want.filter(function(k){return props.indexOf(k)>=0}),{multiple:true})})
+  .then(function(list){
+    var added=[];
+    (list||[]).forEach(function(x){
+      var t=((x.tel&&x.tel[0])||'').trim(),c=addContact(((x.name&&x.name[0])||'').trim()||t,{tel:t},true);
+      if(!c)return;added.push(c);
+      if(x.icon&&x.icon[0]&&!c.photo)shrink(x.icon[0],function(d){c.photo=d;save();renderNew();renderList()},400);
+    });
     if(added.length===1)startChat(added[0].id);
     else if(added.length){renderNew();toast(added.length+' contacts added')}
   }).catch(function(){});
@@ -604,7 +703,7 @@ function renderNew(){
 /* ---------- updates ---------- */
 var CHANNELS=[{n:'Daily Pun Digest',f:'12.4K followers',c:COLORS[2]},{n:'Cat Facts Hourly',f:'88K followers',c:COLORS[5]},{n:'Weather for Ducks',f:'3.1K followers',c:COLORS[6]}];
 function renderUpdates(){
-  $('stories').innerHTML='<button class="story me"><span class="ring"><div class="avatar" style="background:#7b5ea7">ME</div><span class="plus">'+ic('plus')+'</span></span><span class="snm">My status</span></button>'+
+  $('stories').innerHTML='<button class="story me"><span class="ring">'+avatar(me())+'<span class="plus">'+ic('plus')+'</span></span><span class="snm">My status</span></button>'+
     S.contacts.map(function(c){return '<button class="story"><span class="ring">'+avatar(c)+'</span><span class="snm">'+esc(c.name)+'</span></button>'}).join('');
   $('channels').innerHTML=CHANNELS.map(function(ch){
     return '<div class="row">'+avatar({name:ch.n,color:ch.c})+'<div class="mid"><div class="name">'+esc(ch.n)+'</div><div class="last">'+esc(ch.f)+'</div></div><button class="follow">Follow</button></div>';
@@ -630,7 +729,7 @@ function setStatus(){var c=find(cur);if(c)$('cSub').textContent=c.status||'onlin
 function openChat(id){
   cur=id;var c=find(id);shown=40;sel=[];
   if(c.unread){c.unread=0;save()}
-  $('cAv').style.background=c.color;$('cAv').textContent=initials(c.name);
+  paintAvatar($('cAv'),c);
   $('cName').textContent=c.name;setStatus();
   clearReply();closePanels();$('inp').value='';updateMic();
   show('sChat');drawMsgs();selUI();
@@ -652,14 +751,18 @@ function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 $('back').onclick=function(){if(rec)stopRec(false);clearTimers();closePanels();clearSel();cur=null;openTab('sList')};
 
 /* contact profile: tap photo or name */
-$('cTap').onclick=function(){
-  var c=find(cur);if(!c)return;
-  $('pAv').style.background=c.color;$('pAv').textContent=initials(c.name);
+function fillProfile(c){
+  paintAvatar($('pAv'),c);
   $('pName').textContent=c.name;$('pSt').textContent=c.status||'online';
+  $('pTel').textContent=c.tel||'';$('pTel').style.display=c.tel?'':'none';
   $('pAbout').textContent=c.about||'Hey there! I’m using PrankChat.';
   $('pBlock').textContent='Block '+c.name;$('pReport').textContent='Report '+c.name;
-  closePanels();show('sProfile');
+}
+$('cTap').onclick=function(){
+  var c=find(cur);if(!c)return;
+  fillProfile(c);closePanels();show('sProfile');
 };
+$('pEdit').onclick=function(){var c=find(cur);if(c)openForm(c,'sProfile')};
 $('pBack').onclick=function(){show('sChat')};
 
 var WAVE=[8,14,20,12,18,10,22,16,9,15,19,11,7,17,21,13,10,18,14,8,16,12,20,9,13,11];
@@ -732,10 +835,11 @@ var pendingImg=null,photoTarget='chat';
 function pickPhoto(useCamera,target){
   photoTarget=target;var el=useCamera?$('camIn'):$('galIn');el.value='';el.click();
 }
-function shrink(file,done){
+function shrink(file,done,max){
+  max=max||1280;
   var url=URL.createObjectURL(file),img=new Image();
   img.onload=function(){
-    var k=Math.min(1,1280/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    var k=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');
     cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
     cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
     URL.revokeObjectURL(url);done(cv.toDataURL('image/jpeg',0.8));
@@ -745,6 +849,7 @@ function shrink(file,done){
 }
 function gotPhoto(){
   var f=this.files&&this.files[0];if(!f)return;
+  if(photoTarget==='avatar'){shrink(f,function(data){fPhotoData=data;paintForm()},400);return}
   shrink(f,function(data){
     if(photoTarget==='chat'&&cur)pushMine({f:'me',img:data,h:nowHM(),d:'Today'});
     else{pendingImg=data;renderNew();show('sNew')}
