@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#1daa61">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <title>PrankChat</title>
@@ -19,9 +19,12 @@ header.sm{padding-left:2px}
 header h1{font-size:21px;margin:0;font-weight:600;flex:1}
 .icn{width:24px;height:24px;display:block;flex:none}
 .fillicn path{fill:currentColor;stroke:none}
+img.icn{object-fit:contain}
+img.fabicn{width:26px;height:26px}
 .hbtn{background:none;border:0;color:#54656f;padding:8px;border-radius:50%;display:flex}
 .hbtn:active{background:rgba(0,0,0,.07)}
-#sList header h1{color:#1daa61;font-size:23px}
+#sList header h1{color:#25d366;font-size:23px;font-weight:800}
+#sList header [data-menu] path{stroke-width:4.4}
 .avatar{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:18px;flex:none}
 header .avatar{width:40px;height:40px;font-size:15px}
 .tapzone{display:flex;align-items:center;flex:1;min-width:0;cursor:pointer;border-radius:22px}
@@ -107,6 +110,11 @@ header .avatar{width:40px;height:40px;font-size:15px}
 .quote{background:rgba(0,0,0,.05);border-left:4px solid #1daa61;border-radius:6px;padding:4px 8px;margin-bottom:4px;font-size:13px}
 .quote b{display:block;color:#1daa61;font-size:12.5px}
 .quote span{color:#54656f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b.photo{padding:4px;max-width:75%}
+.b .pic{display:block;width:100%;max-width:260px;border-radius:9px}
+.b.photo .quote{margin:0 0 4px}
+.b.photo .t{position:absolute;right:10px;bottom:8px;margin:0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.b.photo .t .tick{color:#fff}
 .voice{display:flex;align-items:center;gap:8px;min-width:200px}
 .voice .pl{width:34px;height:34px;border-radius:50%;background:#1daa61;color:#fff;border:0;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
 .voice .pl .icn{width:16px;height:16px}
@@ -201,7 +209,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
 <div class="screen tabbed on" id="sList">
   <header>
     <h1 id="title">PrankChat</h1>
-    <button class="hbtn" aria-label="Camera" data-ic="camera"></button>
+    <button class="hbtn" aria-label="Camera" data-cam><img class="icn" data-icon="camera" alt=""></button>
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
   <label class="search"><span data-ic="search"></span><input id="q" placeholder="Search" autocomplete="off"></label>
@@ -212,14 +220,14 @@ header .avatar{width:40px;height:40px;font-size:15px}
     <button class="pill" data-f="groups">Groups</button>
   </div>
   <div class="list" id="chatList"></div>
-  <button class="fab" id="fab" aria-label="New chat"><svg class="icn" style="width:26px;height:26px" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M3.5 5.5A2.5 2.5 0 0 1 6 3h12a2.5 2.5 0 0 1 2.5 2.5v9.5a2.5 2.5 0 0 1-2.5 2.5H9.4l-4.4 3.6c-.6.5-1.5.1-1.5-.7zM11.1 6.6h1.8v3.4h3.4v1.8h-3.4v3.4h-1.8v-3.4H7.7v-1.8h3.4z"/></svg></button>
+  <button class="fab" id="fab" aria-label="New chat"><img class="icn fabicn" data-icon="newchat" alt=""></button>
 </div>
 
 <!-- Updates tab -->
 <div class="screen tabbed" id="sUpdates">
   <header>
     <h1>Updates</h1>
-    <button class="hbtn" aria-label="Camera" data-ic="camera"></button>
+    <button class="hbtn" aria-label="Camera" data-cam><img class="icn" data-icon="camera" alt=""></button>
     <button class="hbtn" aria-label="Search" data-ic="search"></button>
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
@@ -238,7 +246,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
 <div class="screen tabbed" id="sComm">
   <header>
     <h1>Communities</h1>
-    <button class="hbtn" aria-label="Camera" data-ic="camera"></button>
+    <button class="hbtn" aria-label="Camera" data-cam><img class="icn" data-icon="camera" alt=""></button>
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
   <div class="list">
@@ -256,7 +264,7 @@ header .avatar{width:40px;height:40px;font-size:15px}
 <div class="screen tabbed" id="sCalls">
   <header>
     <h1>Calls</h1>
-    <button class="hbtn" aria-label="Camera" data-ic="camera"></button>
+    <button class="hbtn" aria-label="Camera" data-cam><img class="icn" data-icon="camera" alt=""></button>
     <button class="hbtn" aria-label="Search" data-ic="search"></button>
     <button class="hbtn" aria-label="Menu" data-menu data-ic="dots"></button>
   </header>
@@ -341,7 +349,8 @@ header .avatar{width:40px;height:40px;font-size:15px}
   </header>
   <div class="list">
     <div class="row"><div class="tile" data-ic="group"></div><div class="mid"><div class="name">New group</div></div></div>
-    <div class="row"><div class="tile" data-ic="addperson"></div><div class="mid"><div class="name">New contact</div></div></div>
+    <div class="row" id="nNew"><div class="tile" data-ic="addperson"></div><div class="mid"><div class="name">New contact</div></div></div>
+    <div class="row" id="nPhone"><div class="tile" data-ic="contact"></div><div class="mid"><div class="name">Phone contacts</div><div class="last">Pick people from your phone to chat with</div></div></div>
     <div class="row"><div class="tile" data-ic="group"></div><div class="mid"><div class="name">New community</div></div></div>
     <div class="sec">Contacts on PrankChat</div>
     <div id="newList"></div>
@@ -373,14 +382,16 @@ header .avatar{width:40px;height:40px;font-size:15px}
 </div>
 
 <nav id="tabs">
-  <button class="tab on" data-s="sList"><span class="ib"><svg class="icn" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9.2l-4 3.4c-.5.4-1.2.1-1.2-.6zM8 7.9h8v1.7H8zM8 11.3h5.2V13H8z"/></svg><b class="tbadge" id="tbChats"></b></span>Chats</button>
-  <button class="tab" data-s="sUpdates"><span class="ib"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3.5a8.5 8.5 0 1 1-7.6 4.7"/><path d="M7.2 5.1h.01" stroke-width="2.6"/></svg><i class="tdot" id="tdUpd"></i></span>Updates</button>
-  <button class="tab" data-s="sComm"><span class="ib"><svg class="icn" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.6" r="2.7"/><circle cx="5.6" cy="9.4" r="2.1"/><circle cx="18.4" cy="9.4" r="2.1"/><path d="M7.4 18.5c0-2.9 2-4.8 4.6-4.8s4.6 1.9 4.6 4.8zM1.8 18.5c0-2.3 1.5-3.8 3.7-3.8.8 0 1.5.2 2.1.6-.8 1-1.2 2.1-1.2 3.2zM22.2 18.5c0-2.3-1.5-3.8-3.7-3.8-.8 0-1.5.2-2.1.6.8 1 1.2 2.1 1.2 3.2z"/></svg></span>Communities</button>
-  <button class="tab" data-s="sCalls"><span class="ib"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M6.5 3.5l3 .5 1.2 4-2 1.6a11 11 0 0 0 5.7 5.7l1.6-2 4 1.2.5 3c-.2 1.3-1.3 2.2-2.6 2.1C10.6 19.2 4.8 13.4 4.4 6.1 4.3 4.8 5.2 3.7 6.5 3.5z"/></svg></span>Calls</button>
+  <button class="tab on" data-s="sList"><span class="ib"><img class="icn" data-icon="chats" alt=""><b class="tbadge" id="tbChats"></b></span>Chats</button>
+  <button class="tab" data-s="sUpdates"><span class="ib"><img class="icn" data-icon="updates" alt=""><i class="tdot" id="tdUpd"></i></span>Updates</button>
+  <button class="tab" data-s="sComm"><span class="ib"><img class="icn" data-icon="communities" alt=""></span>Communities</button>
+  <button class="tab" data-s="sCalls"><span class="ib"><img class="icn" data-icon="calls" alt=""></span>Calls</button>
 </nav>
 
-<div id="dd"><button>New group</button><button>New broadcast</button><button>Starred</button><button id="ddSettings">Settings</button></div>
+<div id="dd"><button>New group</button><button>New community</button><button>Broadcast lists</button><button>Starred</button><button id="ddRead">Read all</button><button>Events</button><button id="ddSettings">Settings</button></div>
 <div id="toast"></div>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" hidden>
 <div id="gotcha"><h1>Gotcha! 😄</h1><p>None of these chats were real.<br>This was a prank made with PrankChat.</p><button id="gClose">OK, you got me</button></div>
 
 <script>
@@ -427,6 +438,18 @@ var P={
   outArr:'M7 17L17 7M9 7h8v8',
   plus:'M12 5v14M5 12h14'
 };
+/* ===== Replaceable icons =====
+   These icons are image files in the "icons" folder. To change one, replace its
+   file with a new image of the same name. To use a different file name or type
+   (for example a .png), change its path here. */
+var ICON_FILES={
+  camera:      'icons/camera.svg',      /* top bar of the main screens */
+  newchat:     'icons/new-chat.svg',    /* green new-chat button */
+  chats:       'icons/chats.svg',       /* bottom tabs */
+  updates:     'icons/updates.svg',
+  communities: 'icons/communities.svg',
+  calls:       'icons/calls.svg'
+};
 function ic(n,cls){return '<svg class="icn '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(n==='dots'?3.2:2)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+P[n]+'"/></svg>'}
 function $(id){return document.getElementById(id)}
 function all(s,root){return Array.prototype.slice.call((root||document).querySelectorAll(s))}
@@ -438,6 +461,7 @@ function fmt(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
 var toastT;
 function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){$('toast').classList.remove('on')},1600)}
 all('[data-ic]').forEach(function(e){e.innerHTML=ic(e.getAttribute('data-ic'))});
+all('img[data-icon]').forEach(function(i){i.src=ICON_FILES[i.getAttribute('data-icon')]});
 
 /* ---------- data ---------- */
 var S;
@@ -451,8 +475,13 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
       {id:2,name:'Pizza Delivery Pigeon',color:COLORS[1],unread:1,status:'last seen today at 18:41',msgs:[{f:'them',t:'Coo coo. Your order is on its wing.',h:'18:40',d:'Today'}],live:[]}
     ],calls:demoCalls()};save();}
   if(!S.calls){var ids=S.contacts.map(function(c){return c.id});S.calls=demoCalls().filter(function(k){return ids.indexOf(k.cid)>=0});save()}
+  /* give older messages a fixed time from their day label, never later than now */
+  var stamped=false;
+  S.contacts.forEach(function(c){c.msgs.forEach(function(m){if(!m.ts){m.ts=stampOf(m);stamped=true}})});
+  if(stamped)save();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function stampOf(m){return Math.min(labelTime(m)||1,Date.now())}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('Phone storage for this app is full');return false}}
 function find(id){return S.contacts.filter(function(c){return c.id===id})[0]}
 function avatar(c,extra){return '<div class="avatar" style="background:'+c.color+(extra||'')+'">'+esc(initials(c.name))+'</div>'}
 
@@ -481,14 +510,56 @@ function openTab(id){
   show(id);
 }
 all('.tab').forEach(function(t){t.onclick=function(){openTab(t.getAttribute('data-s'))}});
-all('[data-goback]').forEach(function(b){b.onclick=function(){openTab(lastTab)}});
+all('[data-goback]').forEach(function(b){b.onclick=function(){pendingImg=null;openTab(lastTab)}});
 all('[data-menu]').forEach(function(b){b.onclick=function(e){e.stopPropagation();$('dd').classList.toggle('on')}});
 document.addEventListener('click',function(){$('dd').classList.remove('on')});
 $('ddSettings').onclick=function(){show('sSettings')};
+$('ddRead').onclick=function(){
+  S.contacts.forEach(function(c){c.unread=0});save();updateBadges();renderList();toast('All chats marked as read');
+};
+/* New group, New community, Broadcast lists, Starred and Events: not available yet */
+
+/* ---------- adding contacts ---------- */
+function startChat(id){
+  var img=pendingImg;pendingImg=null;openChat(id);
+  if(img)pushMine({f:'me',img:img,h:nowHM(),d:'Today'});
+}
+function addContact(name){
+  name=name.trim();if(!name)return null;
+  var have=S.contacts.filter(function(c){return c.name.toLowerCase()===name.toLowerCase()})[0];
+  if(have)return have;
+  var c={id:Date.now()+Math.floor(Math.random()*1000),name:name,color:COLORS[S.contacts.length%COLORS.length],status:'online',msgs:[],live:[],created:Date.now()};
+  S.contacts.push(c);S.updSeen=false;save();return c;
+}
+$('nNew').onclick=function(){
+  var n=prompt('Contact name');if(!n)return;
+  var c=addContact(n);if(c)startChat(c.id);
+};
+$('nPhone').onclick=function(){
+  if(!('contacts' in navigator&&'select' in navigator.contacts)){
+    toast('This phone can’t share contacts here. Use New contact.');return;
+  }
+  navigator.contacts.select(['name'],{multiple:true}).then(function(list){
+    var added=(list||[]).map(function(x){return addContact((x.name&&x.name[0])||'')}).filter(Boolean);
+    if(added.length===1)startChat(added[0].id);
+    else if(added.length){renderNew();toast(added.length+' contacts added')}
+  }).catch(function(){});
+};
 
 /* ---------- chats list ---------- */
 var filt='all',query='';
-function preview(m){if(!m)return '';return m.v?'🎤 Voice message ('+fmt(m.v)+')':m.t}
+/* when a message happened: sent/received messages carry a timestamp; messages
+   written in the secret editor are dated from their day label and time */
+var DAYS=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+function labelTime(m){
+  var d=new Date(),day=String(m.d||'Today').trim(),lo=day.toLowerCase(),hm=String(m.h||'').match(/(\d{1,2}):(\d{2})/);
+  if(lo==='yesterday')d.setDate(d.getDate()-1);
+  else if(DAYS.indexOf(lo)>=0)d.setDate(d.getDate()-((d.getDay()-DAYS.indexOf(lo)+7)%7||7));
+  else if(lo!=='today'){var p=Date.parse(day);if(isNaN(p))return 0;d=new Date(p)}
+  d.setHours(hm?+hm[1]:0,hm?+hm[2]:0,0,0);return d.getTime();
+}
+function lastTime(c){var m=c.msgs[c.msgs.length-1];return m?(m.ts||stampOf(m)):(c.created||0)}
+function preview(m){if(!m)return '';if(m.img)return '📷 Photo';return m.v?'🎤 Voice message ('+fmt(m.v)+')':m.t}
 function renderList(){
   var el=$('chatList');
   if(!S.contacts.length){el.innerHTML='<div class="empty">No chats yet.<br>Long-press the title for 2 seconds to open the secret editor.</div>';return}
@@ -500,6 +571,8 @@ function renderList(){
     return true;
   });
   if(!shown.length){el.innerHTML='<div class="empty">'+(q?'No chats match your search.':'No chats here yet.')+'</div>';return}
+  shown=shown.map(function(c,k){return {c:c,t:lastTime(c),k:k}})
+    .sort(function(a,b){return b.t-a.t||a.k-b.k}).map(function(x){return x.c});
   el.innerHTML=shown.map(function(c){
     var last=c.msgs[c.msgs.length-1]||{t:'',h:''};
     var n=c.unread||0;
@@ -515,15 +588,17 @@ all('.pill').forEach(function(p){p.onclick=function(){
   all('.pill').forEach(function(x){x.classList.toggle('on',x===p)});
   renderList();
 }});
-$('fab').onclick=function(){renderNew();show('sNew')};
+$('fab').onclick=function(){pendingImg=null;renderNew();show('sNew')};
 
 /* ---------- new chat ---------- */
 function renderNew(){
-  $('nCount').textContent=S.contacts.length+' contact'+(S.contacts.length===1?'':'s');
+  $('nCount').textContent=pendingImg?'Choose a chat to send the photo':S.contacts.length+' contact'+(S.contacts.length===1?'':'s');
   $('newList').innerHTML=S.contacts.map(function(c){
     return '<div class="row" data-id="'+c.id+'">'+avatar(c)+'<div class="mid"><div class="name">'+esc(c.name)+'</div><div class="last">'+esc(c.about||'Hey there! I’m using PrankChat.')+'</div></div></div>';
   }).join('')||'<div class="empty">No contacts yet.</div>';
-  all('.row',$('newList')).forEach(function(r){r.onclick=function(){openChat(+r.getAttribute('data-id'))}});
+  all('.row',$('newList')).forEach(function(r){r.onclick=function(){
+    startChat(+r.getAttribute('data-id'));
+  }});
 }
 
 /* ---------- updates ---------- */
@@ -566,7 +641,7 @@ function openChat(id){
       $('cSub').textContent='typing…';
       timers.push(setTimeout(function(){
         setStatus();
-        c.msgs.push({f:'them',t:l.t,h:nowHM(),d:'Today'});l.done=true;save();
+        c.msgs.push({f:'them',t:l.t,h:nowHM(),d:'Today',ts:Date.now()});l.done=true;save();
         if(cur===id)drawMsgs();
         if(navigator.vibrate)navigator.vibrate(60);
       },2200));
@@ -594,9 +669,10 @@ function voiceHTML(m){
 }
 function bubble(m,i){
   var q=m.q?'<div class="quote"><b>'+esc(m.q.n)+'</b><span>'+esc(m.q.t)+'</span></div>':'';
-  var body=m.v?voiceHTML(m):esc(m.t);
+  var isPic=m.img&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(m.img);
+  var body=isPic?'<img class="pic" src="'+m.img+'" alt="Photo">':(m.v?voiceHTML(m):esc(m.t));
   var rc=m.r?'<span class="rc">'+esc(m.r)+'</span>':'';
-  return '<div class="brow '+m.f+'" data-i="'+i+'"><div class="b '+m.f+(m.r?' react':'')+'">'+q+body+
+  return '<div class="brow '+m.f+'" data-i="'+i+'"><div class="b '+m.f+(m.r?' react':'')+(isPic?' photo':'')+'">'+q+body+
     '<span class="t">'+esc(m.h)+(m.f==='me'?TICK:'')+'</span>'+rc+'</div></div>';
 }
 /* renders the newest `shown` messages; scrolling to the top loads older ones */
@@ -615,7 +691,7 @@ $('msgs').addEventListener('scroll',function(){
   if(c&&this.scrollTop<80&&c.msgs.length>shown){shown+=30;drawMsgs(false,true)}
 });
 function pushMine(m){
-  if(replyTo)m.q=replyTo;
+  m.ts=Date.now();if(replyTo)m.q=replyTo;
   find(cur).msgs.push(m);save();clearReply();drawMsgs();
 }
 function sendMine(){var v=$('inp').value.trim();if(!v)return;$('inp').value='';updateMic();pushMine({f:'me',t:v,h:nowHM(),d:'Today'})}
@@ -644,7 +720,39 @@ $('sheet').innerHTML=ATT.map(function(a){return '<button class="opt"><span style
 function closePanels(){$('sheet').classList.remove('on');$('veil').classList.remove('on');$('emojis').classList.remove('on');$('mm').classList.remove('on')}
 $('attBtn').onclick=function(){$('emojis').classList.remove('on');$('sheet').classList.add('on');$('veil').classList.add('on')};
 $('veil').onclick=closePanels;
-all('.opt',$('sheet')).forEach(function(b){b.onclick=closePanels}); /* attachments not available yet */
+all('.opt',$('sheet')).forEach(function(b,k){b.onclick=function(){
+  closePanels();
+  if(k===0)pickPhoto(false,'chat');      /* Gallery */
+  else if(k===1)pickPhoto(true,'chat');  /* Camera */
+  /* other attachments not available yet */
+}});
+
+/* ---------- camera and photos ---------- */
+var pendingImg=null,photoTarget='chat';
+function pickPhoto(useCamera,target){
+  photoTarget=target;var el=useCamera?$('camIn'):$('galIn');el.value='';el.click();
+}
+function shrink(file,done){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+    var k=Math.min(1,1280/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url);done(cv.toDataURL('image/jpeg',0.8));
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);toast('Could not open that photo')};
+  img.src=url;
+}
+function gotPhoto(){
+  var f=this.files&&this.files[0];if(!f)return;
+  shrink(f,function(data){
+    if(photoTarget==='chat'&&cur)pushMine({f:'me',img:data,h:nowHM(),d:'Today'});
+    else{pendingImg=data;renderNew();show('sNew')}
+  });
+}
+$('camIn').onchange=gotPhoto;$('galIn').onchange=gotPhoto;
+$('camBtn').onclick=function(){pickPhoto(true,'chat')};
+all('[data-cam]').forEach(function(b){b.onclick=function(){pickPhoto(true,'pick')}});
 
 /* selection: hold a message to select it, tap others to add them */
 function markSel(){all('.brow',$('msgs')).forEach(function(r){r.classList.toggle('sel',sel.indexOf(+r.getAttribute('data-i'))>=0)})}
@@ -790,8 +898,8 @@ function renderEditor(){
   h+='<h3>Tools</h3><div class="rowbtn"><button id="gt">Show "Gotcha!"</button><button class="gray" id="clrK">Clear calls</button><button class="red" id="rst">Reset all</button></div><div style="height:30px"></div>';
   $('eForm').innerHTML=h;
   var q=function(s){return all(s,$('eForm'))};
-  $('addC').onclick=function(){var n=$('nName').value.trim();if(!n)return;S.updSeen=false;S.contacts.push({id:Date.now(),name:n,color:COLORS[S.contacts.length%COLORS.length],status:'online',msgs:[],live:[]});save();renderEditor()};
-  $('addM').onclick=function(){var c=find(+$('mC').value),t=$('mT').value.trim();if(!c||!t)return;c.msgs.push({f:$('mF').value,t:t,h:$('mH').value||nowHM(),d:$('mD').value.trim()||'Today'});if($('mF').value==='them')c.unread=(c.unread||0)+1;save();$('mT').value='';renderEditor()};
+  $('addC').onclick=function(){var n=$('nName').value.trim();if(!n)return;S.updSeen=false;S.contacts.push({id:Date.now(),name:n,color:COLORS[S.contacts.length%COLORS.length],status:'online',msgs:[],live:[],created:Date.now()});save();renderEditor()};
+  $('addM').onclick=function(){var c=find(+$('mC').value),t=$('mT').value.trim();if(!c||!t)return;var nm={f:$('mF').value,t:t,h:$('mH').value||nowHM(),d:$('mD').value.trim()||'Today'};nm.ts=stampOf(nm);c.msgs.push(nm);if($('mF').value==='them')c.unread=(c.unread||0)+1;save();$('mT').value='';renderEditor()};
   $('addL').onclick=function(){var c=find(+$('lC').value),t=$('lT').value.trim();if(!c||!t)return;(c.live=c.live||[]).push({t:t,d:+$('lD').value||5});save();renderEditor()};
   $('addK').onclick=function(){var c=find(+$('kC').value);if(!c)return;S.calls.push({id:Date.now(),cid:c.id,dir:$('kDir').value,kind:$('kKind').value,when:$('kW').value.trim()||('Today, '+nowHM())});save();toast('Call added');};
   q('[data-st]').forEach(function(i){i.onchange=function(){var c=find(+i.getAttribute('data-st'));c.status=i.value.trim()||'online';save()}});
